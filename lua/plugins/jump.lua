@@ -75,8 +75,8 @@ return { {
 	dependencies = { "junegunn/fzf" }, -- Ensure fzf is loaded first
 	cmd = { 'Files', 'Rg', 'Buffers', 'Lines' },
 	init = function()
-		vim.env.FZF_DEFAULT_OPTS =
-		'--bind ctrl-f:preview-page-down,ctrl-b:preview-page-up,ctrl-h:backward-char,ctrl-l:forward-char'
+		vim.env.FZF_DEFAULT_COMMAND = "rg --files --hidden --glob '!.git'"
+		vim.env.FZF_DEFAULT_OPTS = "--bind ctrl-f:preview-page-down,ctrl-b:preview-page-up,ctrl-h:backward-char,ctrl-l:forward-char"
 		vim.keymap.set('n', ';f', "<CMD>Files<CR>")
 		vim.keymap.set('n', ';G', "<CMD>Rg<CR>")
 		vim.keymap.set('n', ';b', "<CMD>Buffers<CR>")
