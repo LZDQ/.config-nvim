@@ -69,40 +69,42 @@ au FileType * set formatoptions-=o
 " Use insert mode to type them
 au TermOpen * startinsert
 au TermOpen * tnoremap <buffer> <leader><ESC> <C-\><C-N>
-au FileType python nnoremap <buffer><F9> :w<CR>:term python %<CR>
-au FileType python nnoremap <buffer><F33> :w<CR>:term python -i %<CR>
-au FileType python nnoremap <buffer><F57> :w<CR>:term python -m pdb %<CR>
+au FileType python nnoremap <buffer><F9> :w<CR>:term python %:p:S<CR>
+au FileType python nnoremap <buffer><F33> :w<CR>:term python -i %:p:S<CR>
+au FileType python nnoremap <buffer><F57> :w<CR>:term python -m pdb %:p:S<CR>
 
-au FileType cpp nnoremap <buffer><F9> :w<CR>:term g++ % -o %< -std=c++17<CR>
-" A-F9
-au FileType cpp nnoremap <buffer><F57> :w<CR>:term g++ % -o %< -std=c++17 -O2<CR>
-" C-F9
-au FileType cpp nnoremap <buffer><F33> :w<CR>:term g++ % -o %< -std=c++17 -Wall -g -fsanitize=undefined<CR>
-au FileType cpp nnoremap <buffer><F10> :term ./%<<CR>
+" F9 to compile
+au FileType c   nnoremap <buffer><F9>  :w<CR>:term gcc %:p:S -o %:p:r:S<CR>
+au FileType cpp nnoremap <buffer><F9>  :w<CR>:term g++ %:p:S -o %:p:r:S -std=c++17<CR>
+" A-F9 to compile cpp with -O2
+au FileType cpp nnoremap <buffer><F57> :w<CR>:term g++ %:p:S -o %:p:r:S -std=c++17 -O2<CR>
+" C-F9 to compile cpp with debug
+au FileType cpp nnoremap <buffer><F33> :w<CR>:term g++ %:p:S -o %:p:r:S -std=c++17 -Wall -g -fsanitize=undefined<CR>
+" F10 to execute
+au FileType c   nnoremap <buffer><F10> :term %:p:r:S<CR>
+au FileType cpp nnoremap <buffer><F10> :term %:p:r:S<CR>
 
-au FileType c nnoremap <buffer><F9> :w<CR>:term gcc % -o %<<CR>
-au FileType c nnoremap <buffer><F10> :term ./%<<CR>
 
-au FileType tex nnoremap <buffer><F9> :w<CR>:term xelatex %<CR>
+au FileType tex nnoremap <buffer><F9> :w<CR>:term xelatex %:p:S<CR>
 
-au FileType sh nnoremap <buffer><F9> :w<CR>:term $SHELL %<CR>
+au FileType sh nnoremap <buffer><F9> :w<CR>:term $SHELL %:p:S<CR>
 
-au FileType javascript nnoremap <buffer><F9> :w<CR>:term node %<CR>
+au FileType javascript nnoremap <buffer><F9> :w<CR>:term node %:p:S<CR>
 
 " test, and submit on success
-au FileType cpp nnoremap <buffer><F5> :term pyforces test -f % && pyforces submit -f %<CR>
+au FileType cpp nnoremap <buffer><F5> :term pyforces test -f %:p:S && pyforces submit -f %:p:S<CR>
 " test
-au FileType cpp nnoremap <buffer><F6> :term pyforces test -f %<CR>
+au FileType cpp nnoremap <buffer><F6> :term pyforces test -f %:p:S<CR>
 " submit
-au FileType cpp nnoremap <buffer><F7> :w<CR>:term pyforces submit -f %<CR>
+au FileType cpp nnoremap <buffer><F7> :w<CR>:term pyforces submit -f %:p:S<CR>
 
 " python support, with program_type_id=70 (PyPy 3.10)
-au FileType python nnoremap <buffer><F5> :term pyforces test -f % && pyforces submit --file=% --program-type-id=70<CR>
-au FileType python nnoremap <buffer><F6> :term pyforces test -f %<CR>
-au FileType python nnoremap <buffer><F7> :w<CR>:term pyforces submit -f % --program-type-id=70<CR>
+au FileType python nnoremap <buffer><F5> :term pyforces test -f %:p:S && pyforces submit --file=%:p:S --program-type-id=70<CR>
+au FileType python nnoremap <buffer><F6> :term pyforces test -f %:p:S<CR>
+au FileType python nnoremap <buffer><F7> :w<CR>:term pyforces submit -f %:p:S --program-type-id=70<CR>
 
 
-au FileType scala nnoremap <buffer><F9> :w<CR>:term scala3 run %<CR>
+au FileType scala nnoremap <buffer><F9> :w<CR>:term scala3 run %:p:S<CR>
 
 function WriteFor(str)
 	let a=""
