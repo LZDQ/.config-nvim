@@ -102,4 +102,20 @@ return { {
 		{ 'R', '<CMD>Ranger<CR>' },
 		{ '<leader>R', 'R', noremap = true }, -- remap the builtin key
 	}
+}, {
+	"dimtion/guttermarks.nvim",
+	event = { "BufReadPost", "BufNewFile", "BufWritePre", "FileType" },
+	opts = {},
+	init = function ()
+		vim.keymap.set("n", "dm", require("guttermarks.actions").delete_mark,   { desc = "Delete mark under cursor" })
+		vim.keymap.set("n", "]m", require("guttermarks.actions").next_buf_mark, { desc = "Next mark in current buffer" })
+		vim.keymap.set("n", "[m", require("guttermarks.actions").prev_buf_mark, { desc = "Previous mark in current buffer" })
+		vim.api.nvim_create_autocmd("ColorScheme", {
+			callback = function ()
+				vim.api.nvim_set_hl(0, "GutterMarksLocal",  { fg = "#8caaee", bold = true })
+				vim.api.nvim_set_hl(0, "GutterMarksGlobal", { fg = "#ef9f76", bold = true })
+			end,
+			desc = "GutterMarks highlights"
+		})
+	end
 } }
