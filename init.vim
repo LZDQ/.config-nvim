@@ -9,7 +9,8 @@ set nobackup
 set noswapfile
 set noundofile
 
-set ic
+set ignorecase
+set smartcase
 
 inoremap <S-TAB> <TAB>
 
