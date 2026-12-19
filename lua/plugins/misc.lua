@@ -309,4 +309,7 @@ return { {
 	},
 	dependencies = { "nvzone/volt" },
 	cmd = "NvimWrapped",
+}, {
+	"airblade/vim-matchquote",
+	event = "VeryLazy",
 } }
